@@ -1896,3 +1896,22 @@ Ibrahim asked for FYP-II work to run in parallel with several Claude agents, wit
   - The PDF was rebuilt; Chapter 2 is still pages 18–24, so later page numbers are unchanged.
   - `check_report.py` passes.
   - The `txt_chapters/Ch2_part1.txt` and `Ch2_part2.txt` files were re-extracted, with tables written as `cell | cell` rows.
+
+- **Revision of 2.6–2.10 (28 Nov 2026).** Ibrahim supplied a new `updated/Ch2_part2.txt`, and it replaces Claude's rewording. It was used with minimal edits.
+  - **Meaning fixes:**
+    - "(11.5)" removed; the SDG target was never claimed;
+    - throughput and ambulance travel time restored (not "flow of ambulances");
+    - the secondary health relevance is "limited to" a transport mechanism;
+    - stronger claims need data and trials **outside** the approved scope;
+    - origin and destination **edges** (not nodes); **controlled** (not "user") traffic generation;
+    - experiment records "are kept" (not "will be"), since they already exist;
+    - "report the failure or use a declared fallback";
+    - results must not appear "more general than" the tested conditions;
+    - "repeatable" simulator; impact on traffic "**during** and after priority";
+    - stakeholder (not "user"); the dashboard instead of a black box;
+    - deployment evidence list restored (calibrated demand, validated sensing, cybersecurity, **safety** assurance);
+    - "immediate value";
+    - 2.9 restored: supervisor needs transparent scope, reproducible methods and the implemented/planned separation; authorities' expertise would be **needed**; they have not **approved** the design; road users are indirectly affected parties, not "victims";
+    - 2.10 restored: "operational" traffic management; "observation" (not "surveillance"); a moving green corridor; controlled comparison; live government integration, forecasting and **unsupported** safety and health conclusions out of scope; stakeholder roles limited to the project record.
+  - **Table 2.2:** the updated version was scrambled (columns swapped, a stray "Answer the questions below" line), so the original table was kept.
+  - **Page fit:** with the fixes, Chapter 2 spilled 1–2 lines onto page 25. A few redundant words were trimmed, without changing meaning, so Chapter 2 stays on pages 18–24 and the report stays at 149 pages.
