@@ -1848,3 +1848,21 @@ Ibrahim asked for FYP-II work to run in parallel with several Claude agents, wit
   - The PDF was rebuilt; Chapter 1 is still pages 15–17, so the page numbers of the other chapters are unchanged.
   - `check_report.py` passes with no overfull boxes.
   - `txt_chapters/Ch1.txt` was re-extracted without `-layout` (one line per paragraph and one line per definition), so it has no line-break hyphens.
+
+- **Revision (28 Nov 2026).** Ibrahim asked for minimal changes to his reworded text, so Chapter 1 was redone from `updated/Ch1.txt` word for word. The only edits are:
+  - **Meaning fixes:**
+    - three controllers (fixed time, pressure adaptive and parameter shared Double DQN) instead of one;
+    - "and safety filter" added;
+    - "green wave" changed to "green corridor";
+    - "fail-safe modes and validation data" changed to "fallback modes and verification data";
+    - "not equated with **operational** functionality";
+    - "**reinforcement** learning" in the DQN definition;
+    - "**moving**" added to the green corridor definition;
+    - "objects" changed to "vehicles" (queue proxy);
+    - "Versioned" added (traffic state contract);
+    - "You Only Look Once" added (YOLO);
+    - MOT expanded as "multiple object tracking";
+    - "reproducible" (instead of "structured") and "synthetic" added in the Conclusion;
+    - the last Conclusion sentence changed to "Something is described as implemented only if…".
+  - **Other edits:** "admissable" corrected, compound hyphens removed, and American spelling.
+  - **Kept as in the original:** the headings, citation keys and the description list format.
