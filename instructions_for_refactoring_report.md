@@ -23,6 +23,8 @@ These are Ibrahim's instructions for bringing reworded chapter text into the Del
 | Bibliography | `Manzil_D2_Report/references.bib` |
 | Final PDF | `F26-104_Deliverable-3_Report.pdf` (repo root) |
 
+**"Original" always means the version from before refactoring started, at commit `a0d4eac`.** Once a chapter is done, its `txt_chapters/ChX.txt` and `.tex` hold the new text. To compare against the original, get it from git, for example `git show a0d4eac:txt_chapters/Ch1.txt` or `git show a0d4eac:Manzil_D2_Report/chapters/01_introduction.tex`.
+
 ## Rules
 
 1. **Change as little as possible.** Use the text in `updated/ChX.txt` word for word. Edit it only where:
