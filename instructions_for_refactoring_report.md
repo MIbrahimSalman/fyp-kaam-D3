@@ -47,7 +47,14 @@ These are Ibrahim's instructions for bringing reworded chapter text into the Del
    - Keep the original table structure, column names, field names, row order, captions and `\label`s.
    - Check every number and cell against the original. Numbers must never change.
    - Keep the original `\includegraphics` and its caption and label.
-8. **Keep the LaTeX formatting the same as the original:** environments, description lists, `\ref`s, `$\times$`, en dashes, and macros such as `\testcase` and `\uctable`.
+8. **Do not change any formatting. Everything else stays intact.** Only the wording of the text changes. Keep exactly as in the original:
+   - the LaTeX structure and environments, description lists, `\ref`s, `$\times$`, en dashes, and macros such as `\testcase` and `\uctable`;
+   - paragraph breaks, list layout, bold and italic, spacing settings and page layout;
+   - table and figure placement, column widths and alignment, captions and labels;
+   - section order, numbering, cross references and citations;
+   - `main.tex`, the preamble, the template and every other chapter.
+
+   Do not reformat, reorder, merge or split anything, and do not "tidy" the LaTeX while editing.
 9. **Report before editing.** First list the problems found (a table: what the updated text says, the original meaning, and the proposed fix) and ask any questions, one at a time. Wait for answers. Then edit the LaTeX.
 
 ## Build and check
