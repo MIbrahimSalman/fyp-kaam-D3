@@ -98,4 +98,5 @@ cp build/main.pdf ../F26-104_Deliverable-3_Report.pdf
 | Chapter | Status |
 |---|---|
 | 1 | Done (28 Nov 2026), commit `2de8064` |
-| 2–10 | Waiting for `updated/ChX.txt` |
+| 2 | Done (28 Nov 2026). Part 2 (2.6–2.10) of `updated/Ch2_part2.txt` was garbled, so Claude reworded it from the original, as Ibrahim chose |
+| 3–10 | Waiting for `updated/ChX.txt` |

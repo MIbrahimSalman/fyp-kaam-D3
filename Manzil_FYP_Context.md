@@ -1866,3 +1866,33 @@ Ibrahim asked for FYP-II work to run in parallel with several Claude agents, wit
     - the last Conclusion sentence changed to "Something is described as implemented only if…".
   - **Other edits:** "admissable" corrected, compound hyphens removed, and American spelling.
   - **Kept as in the original:** the headings, citation keys and the description list format.
+
+## 50.21 Report Chapter 2 refactored (28 Nov 2026)
+
+- **Sources.**
+  - Sections 2.1 to 2.5 come from `updated/Ch2_part1.txt`, with minimal edits.
+  - `updated/Ch2_part2.txt` (2.6 to 2.10) was garbled: invented content ("weather stations", "experiment number 4", "Version 0.4", "fire extinguisher"), a destroyed Table 2.2, and Business Opportunity reversed in meaning. Ibrahim chose option (c), so Claude reworded 2.6 to 2.10 from the original, in the same style, keeping every fact and the original Table 2.2.
+- **Meaning fixes to 2.1–2.5:**
+  - "fixed" (not "regular") control;
+  - the route **cost** reflects link **travel times**;
+  - unsafe transition or poor recovery after priority;
+  - ambulance **passage** detection (2.1, 2.3, O6);
+  - "traffic **state** contract";
+  - region assignment; data on vehicles, lanes, routes **and signals**; repeatable;
+  - the contract includes identifier and confidence;
+  - the problem gap is "under one replicable methodology";
+  - "record why each decision was requested and what was applied" restored;
+  - coordinated priority; "moving" instead of "mobile";
+  - observed **travel** time; warm up period; safe fallback; route versioning;
+  - the goal sentence restored (regular control + single emergency mission);
+  - routing added to O1; pretrained detector in O2; "manageable" network in O3; reproducible rule based control in O4;
+  - Table 2.1: original headers kept, "firmware", "multiple **competing** emergency fleets";
+  - the work was divided **between the semesters** (not team members specializing);
+  - "a simple dashboard" added back to FYP-I;
+  - FYP-II "covers" (planned, not done);
+  - "OpenStreetMap".
+- **Formatting.** Figure 2.1 (TikZ) is unchanged, and both tables keep their original structure. Hyphens were removed in the table cells only ("Travel time benefit").
+- **Result.**
+  - The PDF was rebuilt; Chapter 2 is still pages 18–24, so later page numbers are unchanged.
+  - `check_report.py` passes.
+  - The `txt_chapters/Ch2_part1.txt` and `Ch2_part2.txt` files were re-extracted, with tables written as `cell | cell` rows.
