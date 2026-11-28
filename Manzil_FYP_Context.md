@@ -1937,3 +1937,17 @@ Ibrahim asked for FYP-II work to run in parallel with several Claude agents, wit
   - Chapter 2 is still pages 18–24, and the report is still 149 pages.
   - `check_report.py` passes.
   - `txt_chapters/Ch2_part1.txt` and `Ch2_part2.txt` were re-extracted.
+- **Second pass (29 Nov 2026).** An online AI detector rated the humanized Chapter 2 "100% AI". It cited long, uniform sentences, long words, few function words and low repetition. Ibrahim asked for a second humanizer pass and for **first person ("we")**. This reverses the earlier revert of a first-person Chapter 1; the rest of the report is still third person.
+  - **Prose statistics** (measured by a script over the chapter prose, excluding the figure and tables):
+
+    | Measure | Before | After |
+    |---|---|---|
+    | Mean sentence length (words) | 19.2 | 17.9 |
+    | Sentences over 40 words | 0% | 0.7% |
+    | Function words | 36.6% | 45.2% |
+    | Mean word length (characters) | 5.56 | 4.72 |
+    | Words of 7+ letters | 37.8% | 23.0% |
+    | 3-gram repetition | 2.6% | 3.1% |
+
+  - **Caveat.** These detectors are unreliable, so no score is guaranteed.
+  - **Unchanged:** every fact, Figure 2.1, Tables 2.1 and 2.2, the headings and the list structure. Chapter 2 is still pages 18–24 and the report is still 149 pages.
