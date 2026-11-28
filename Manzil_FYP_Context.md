@@ -1915,3 +1915,25 @@ Ibrahim asked for FYP-II work to run in parallel with several Claude agents, wit
     - 2.10 restored: "operational" traffic management; "observation" (not "surveillance"); a moving green corridor; controlled comparison; live government integration, forecasting and **unsupported** safety and health conclusions out of scope; stakeholder roles limited to the project record.
   - **Table 2.2:** the updated version was scrambled (columns swapped, a stray "Answer the questions below" line), so the original table was kept.
   - **Page fit:** with the fixes, Chapter 2 spilled 1–2 lines onto page 25. A few redundant words were trimmed, without changing meaning, so Chapter 2 stays on pages 18–24 and the report stays at 149 pages.
+
+## 50.22 Chapter 2 humanized (29 Nov 2026)
+
+- **What.** At Ibrahim's request, the prose of `Manzil_D2_Report/chapters/02_vision.tex` was passed through the `humanizer` skill in file mode. The rules in `instructions_for_refactoring_report.md` took priority.
+- **Tells removed:**
+  - "utilize" (replaced by "use");
+  - prose dashes in the intro;
+  - staged or inflated phrases ("Figure 2.1 is significant as it…", "key scope decision", "Equally, those aspects not in scope are significant");
+  - "enhance";
+  - not X but Y openers ("When it comes to… it is not something… but");
+  - "-ing" add-ons ("facilitating…");
+  - wordy openers ("The implementation of the tracker is…").
+- **Unchanged:**
+  - Figure 2.1;
+  - Tables 2.1 and 2.2;
+  - all headings, labels, the citation, the 8 objectives (only item wording changed) and paragraph breaks;
+  - every fact and number (2 × T4, 3×3 grid, nine junctions, 10 s / 3 s / 2 s, FYP-I/FYP-II split).
+- **Wording choices that move closer to the original:** "design inputs", "single ownership of simulation and actuation", "anticipate the ambulance", "fine tune a pretrained detector", "valid routes", "reproduced and audited".
+- **Result.**
+  - Chapter 2 is still pages 18–24, and the report is still 149 pages.
+  - `check_report.py` passes.
+  - `txt_chapters/Ch2_part1.txt` and `Ch2_part2.txt` were re-extracted.

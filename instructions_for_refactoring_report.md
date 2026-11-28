@@ -116,5 +116,5 @@ cp build/main.pdf ../F26-104_Deliverable-3_Report.pdf
 | Chapter | Status |
 |---|---|
 | 1 | Done (28 Nov 2026), commit `2de8064` |
-| 2 | Done (28 Nov 2026). 2.6–2.10 redone from Ibrahim's second `updated/Ch2_part2.txt`; Table 2.2 kept from the original because the updated table was scrambled |
+| 2 | Done (28 Nov 2026); humanized 29 Nov. 2.6–2.10 redone from Ibrahim's second `updated/Ch2_part2.txt`; Table 2.2 kept from the original because the updated table was scrambled |
 | 3–10 | Waiting for `updated/ChX.txt` |
