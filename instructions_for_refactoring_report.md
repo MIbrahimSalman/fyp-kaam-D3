@@ -57,6 +57,24 @@ These are Ibrahim's instructions for bringing reworded chapter text into the Del
    - `main.tex`, the preamble, the template and every other chapter.
 
    Do not reformat, reorder, merge or split anything, and do not "tidy" the LaTeX while editing.
+
+## Using the humanizer skill
+
+Ibrahim added the `humanizer` skill (from https://github.com/blader/humanizer, version 4.0.0, MIT licence) at `.claude/skills/humanizer/`. It can be used to reword chapter text that has no `updated/` file, by working directly from the original `.tex`. **Only start rephrasing a chapter when Ibrahim says so.**
+
+The rules in this file take priority over the skill wherever they conflict:
+
+| Humanizer says | This report does instead |
+|---|---|
+| §10: keep the hyphen in compounds placed before a noun ("high-quality report") | Remove all compound hyphens (rule 4) |
+| §8: no en dashes or em dashes | Prose dashes may go, but keep the en dashes in names and ranges (FAST--NUCES, page or number ranges) |
+| Step 2: merge or split paragraphs and reorder sentences | Never: paragraphs, order and layout stay as they are (rule 8) |
+| §20: sentence case headings | Keep the original headings exactly (rule 3) |
+| §6, §19: merge triads, turn labelled lists into prose | Keep every list item and every fact; keep `description` and `enumerate` lists as lists |
+| §2, §25: cut closing or self-describing sentences ("Table 2.1 shows…") | Keep sentences that introduce figures and tables, and keep each section's Conclusion |
+| §21: straight quotes | Use LaTeX quotes (` ``…'' `) as the original does |
+
+Use the skill's own checks too: every fact, name, number, citation and claim must survive. After rewording, run the same comparison with the original, the same build, the page span check, the txt update and the notes as for any other chapter.
 9. **Report before editing.** First list the problems found (a table: what the updated text says, the original meaning, and the proposed fix) and ask any questions, one at a time. Wait for answers. Then edit the LaTeX.
 
 ## Build and check
