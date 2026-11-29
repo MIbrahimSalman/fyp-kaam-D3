@@ -27,7 +27,7 @@ The installation line with \texttt{[rl]} is only needed for the DQN controller; 
 
 \section{Running a Simulation}
 
-The \textsc{Run} panel selects the signal controller (fixed-time, adaptive, or DQN), the demand profile (light, medium, heavy, or uneven), the random seed, and the run length in seconds. \emph{Start run} launches SUMO; the header then shows the status, the simulation clock, and the chosen settings, and the speed slider changes how fast the run proceeds relative to real time. On the map, each signal is coloured green, yellow, or red at its stop line, small marks are vehicles, and roads are shaded amber when at least three vehicles queue and purple when at least eight queue, as explained in the legend at the bottom (Figure \ref{fig:manual-running}). \emph{Stop} ends the run; its records are written to a run folder under \path{runs/live/}.
+The \textsc{Run} panel defines the type of signal controller (fixed-time, adaptive, or DQN), the traffic volume level (light, medium, heavy, or uneven), the seed value, and the length of run in seconds. The \emph{Start run} button starts SUMO; in the header the status, simulation clock, and chosen parameters will be displayed; changing the speed value using the slider, the speed of the run relative to the real world is altered. The map contains green, yellow, or red colored signals at their stop line, small dots represent vehicles, and the roads that have at least three queued vehicles will be colored in amber, while those having at least eight vehicles will be shown in purple as mentioned in the legend at the bottom of the screen (Figure \ref{fig:manual-running}). \emph{Stop} ends the run. Its records are written to a run folder under \path{runs/live/}.
 
 \begin{figure}[htbp]
 \centering
@@ -38,9 +38,9 @@ The \textsc{Run} panel selects the signal controller (fixed-time, adaptive, or D
 
 \section{Dispatching an Ambulance and Closing a Road}
 
-The \textsc{Ambulance} panel selects the origin and destination roads and whether the green corridor is used. \emph{Dispatch ambulance} inserts the ambulance and computes its first route, which is drawn in blue. The panel then shows the mission status, the route version and what caused it, the ambulance's current road, speed, and number of stops, and the corridor state of each junction it is using, with a log of corridor events. Junctions held for the ambulance are marked with a ring. Only one ambulance can be active at a time.
+The \textsc{Ambulance} panel controls the selection of the origin and destination roads and if the green corridor is to be used. \emph{Dispatch ambulance} dispatches the ambulance and calculates its initial route, which is represented in blue color. The panel displays the current mission status, the route version and the reason for it, the current road, speed, and number of stops of the ambulance, and the corridor status of all junctions that it uses, including a log of all corridor events. All junctions that are held for the ambulance are marked with a ring. Only one ambulance may be active at any moment.
 
-To test rerouting, a road is selected by clicking it on the map and closed with the \textsc{Incident} panel. A closed road is marked with a red cross. If it lies on the ambulance's remaining route, a new route version with the trigger ``closure'' appears at once, and corridor requests that no longer lie on the route are cancelled (Figure \ref{fig:manual-closure}). When the ambulance reaches its destination, the mission status changes to \textsc{Arrived} and the panel shows its response time next to the free-flow time (Figure \ref{fig:manual-arrived}).
+In order to test the rerouting capability, a road is selected on the map via a click on it and blocked using the \textsc{Incident} panel. Blocked road is indicated by a red cross sign. If the selected road lies on the remaining ambulance route, a new route version is created at once due to the ``closure'' trigger, while all corridor requests which do not lie on the new route are canceled (see Figure \ref{fig:manual-closure}). Upon reaching its destination, the mission status becomes \textsc{Arrived}, and the response time is shown next to the free flow time (Figure \ref{fig:manual-arrived}).
 
 \begin{figure}[htbp]
 \centering
@@ -58,7 +58,7 @@ To test rerouting, a road is selected by clicking it on the map and closed with 
 
 \section{Running the Experiments}
 
-The controlled experiments are run from the command line rather than the dashboard, because they need many seeded runs. Table \ref{tab:manual-commands} lists the main commands; each writes its run folders and a summary into the given output folder. A complete list, including the vision jobs on Kaggle, is in the repository's README file.
+Controlled experiments are conducted through the command line, and not through the dashboard, as they require several seeded runs. The primary commands used are listed in Table \ref{tab:manual-commands}, where each command generates run folders and summary to the specified output folder. A detailed list, including the vision jobs on Kaggle, can be found in the repository README file.
 
 \begin{table}[htbp]
 \centering
@@ -80,4 +80,4 @@ Tests & \texttt{pytest}\\
 
 \section{Conclusion}
 
-The prototype is installed with a few commands and operated from one browser page: a run is started with a chosen controller, demand, and seed, an ambulance is dispatched between two roads, and a road can be closed to trigger rerouting while the corridor state is shown live. The same experiments as in Chapter \ref{ch:results} can be repeated from the command line. The full five-screen interface of Section \ref{sec:gui} is planned for FYP-II.
+The prototype installation requires only a few commands, and its operation can be done through one browser page, where a simulation is initiated using a specific controller, demand, and seed, an ambulance is dispatched between two roads, a road is closed to cause rerouting, and the corridor state is shown in real time. Experiments as carried out in Chapter \ref{ch:results} can be duplicated from the command line. The full five-screen GUI interface of Section \ref{sec:gui} will be implemented in FYP-II.
