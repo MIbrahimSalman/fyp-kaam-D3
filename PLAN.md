@@ -169,6 +169,7 @@ One line per session or cloud task, newest last: date, who/where, what changed, 
 | 28 Nov | Ibrahim + Claude (laptop) | Report Ch 2 sections 2.6–2.10 redone from Ibrahim's new `updated/Ch2_part2.txt` with meaning fixes; Table 2.2 kept from the original (updated table scrambled); a few words trimmed so Ch 2 stays on pp. 18-24 (149 pages total, checks pass); `txt_chapters/Ch2_part2.txt` re-extracted | Context §50.21 |
 | 29 Nov | Ibrahim + Claude (laptop) | Report Ch 2 prose passed through the humanizer skill (`.claude/skills/humanizer`) under the refactoring rules: AI tells removed (utilize, dashes, staged or inflated phrases, not X but Y, -ing add-ons), every fact kept; figure, tables, headings and lists unchanged; Ch 2 still pp. 18-24, 149 pages, checks pass; txt re-extracted | Context §50.22 |
 | 29 Nov | Ibrahim + Claude (laptop) | Report Ch 2 second humanizer pass after an AI detector flagged it: plainer, shorter words, more varied sentences, and first person ("we") at Ibrahim's request; facts, figure, tables and headings unchanged; still pp. 18-24, 149 pages, checks pass | Context §50.22 |
+| 3 Dec | Ibrahim + Claude (laptop) | All report formatting rules (evaluator feedback docx, FAST template and class, sample conventions, team rules) collected into one reviewer checklist, `docs/REPORT_FORMATTING_RULES.md`, for auditing other reports with a Claude agent; no report changes | this file |
 
 ## FYP-2 backlog (goes into the Chapter 10 plan)
 
