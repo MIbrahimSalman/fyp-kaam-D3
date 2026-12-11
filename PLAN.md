@@ -171,6 +171,7 @@ One line per session or cloud task, newest last: date, who/where, what changed, 
 | 29 Nov | Ibrahim + Claude (laptop) | Report Ch 2 second humanizer pass after an AI detector flagged it: plainer, shorter words, more varied sentences, and first person ("we") at Ibrahim's request; facts, figure, tables and headings unchanged; still pp. 18-24, 149 pages, checks pass | Context §50.22 |
 | 3 Dec | Ibrahim + Claude (laptop) | All report formatting rules (evaluator feedback docx, FAST template and class, sample conventions, team rules) collected into one reviewer checklist, `docs/REPORT_FORMATTING_RULES.md`, for auditing other reports with a Claude agent; no report changes | this file |
 | 11 Dec | Ali + Claude (laptop) | W5 part 1: live dashboard redesigned for the defense demo (readable map, KPI tiles, live charts, emergency card, event feed, pop-ups, follow/zoom, light+dark themes, demo preset) + pause/resume (FR-02) + `/api/history`; 151 tests pass | `results/fyp2/dashboard/`, `docs/workstreams/W5.md`, context §50.23, `tests/test_w5_dashboard.py` |
+| 11 Dec | Ali + Claude (laptop) | Defense deck slide 12: screenshot replaced with the new dashboard (crop of `results/fyp2/dashboard/04_rerouted.png`), caption, source line and speaker notes updated to the new demo steps; deck validates | `Manzil_FYP_Defense.pptx` |
 
 ## FYP-2 backlog (goes into the Chapter 10 plan)
 
