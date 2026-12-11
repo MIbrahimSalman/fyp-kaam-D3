@@ -1,7 +1,7 @@
 # Dashboard v2: live demo screens (W5, 11 Dec 2026)
 
 Screenshots of the redesigned live dashboard (`dashboard/`, served by `manzil/api`). This covers
-plan phases 1–4 of the redesign (readable map, dashboard panels, demo helpers, recorded-results tab). It is **not yet**
+plan phases 1–3 of the redesign (readable map, dashboard panels, demo helpers). It is **not yet**
 the five-screen G01–G05 design of Chapter 4: it is still one live screen, plus pause (FR-02).
 
 Every number and colour on these screens comes from a **real SUMO run** through the live API.
@@ -29,7 +29,9 @@ results (5 seeds) are in Chapter 9 of the report and in `results/phase2`–`phas
 | `05_arrived.png` | Arrival summary: travel 2:04 (124 s) against 1:18 empty-road time, 45 s extra delay, 1 stop, 23 s stopped, 0 red lights crossed. Map back to full view; chart markers at dispatch, closure and arrival. |
 | `06_dark_theme.png` | Dark theme at 1920 × 1080 during a run with road C1C2 closed (route v2). |
 | `07_1366x768.png` | Layout on a 1366 × 768 screen (typical projector), dark theme, after arrival (180 s in that run). |
-| `08_recorded_results.png` | **Recorded results** tab (plan phase 4): Chapter 9 results read from the result files through `GET /api/results`, labelled as recorded (5 seeds), not live. Edge headless, 1920 × 2250, `?tab=results&theme=light`. |
 
 The seed-0 scenario of screens 01–05 was run twice with identical clicks and gave the same 124 s
 travel time both times.
+
+A "Recorded results" tab (screenshot `08_recorded_results.png`) was added and then removed on
+11 Dec 2026 at Ali's request; the screenshot is in git history at commit 02bb9d9.

@@ -18,7 +18,6 @@ export const api = {
   options: () => request<Options>("/api/options"),
   network: () => request<Network>("/api/network"),
   state: () => request<LiveState>("/api/state"),
-  results: () => request<unknown>("/api/results"),
   history: () => request<{ run_id: string | null; samples: { t: number; queued: number; speed_kmh: number | null; wait_s: number | null; running: number; arrived: number }[] }>("/api/history"),
   start: (cfg: { controller: string; profile: string; seed: number; duration_s: number; speed: number }) =>
     request<LiveState>("/api/run/start", cfg),
