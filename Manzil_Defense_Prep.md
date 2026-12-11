@@ -31,7 +31,8 @@ Talking time is about 8 minutes, plus 3 minutes of demo.
 **Before you walk in**
 
 - Laptop charged and plugged in.
-- Demo server started, browser open at http://127.0.0.1:8000, page idle.
+- Demo server started, browser open at http://127.0.0.1:8000, page idle. If you pulled new code, restart the server first, or the **Recorded results** tab will not load.
+- Click the **Recorded results** tab once to check it shows charts, then click **Live simulation** again.
 - Report PDF ([F26-104_Deliverable-3_Report.pdf](F26-104_Deliverable-3_Report.pdf)) open.
 - Slides ([Manzil_FYP_Defense.pptx](Manzil_FYP_Defense.pptx)) open.
 - Close notifications and other apps.
@@ -150,12 +151,26 @@ Follow [section 3](#3-running-the-demo).
 | 7 | Point at the green **GREEN FOR AMBULANCE** label and the junction list on the right. | "This junction turned green just for the ambulance. The next one is already requested." |
 | 8 | Click **10×**. Wait for the green **arrived** card. | "It arrived. Here is its travel time compared with an empty road, and zero red lights crossed." |
 | 9 | Press **Stop**. | "Every run is saved, so it can be repeated exactly." |
+| 10 | *(If there is time.)* Click the **Recorded results** tab at the top. | "That was one live run. These are our measured results, read straight from our result files: the averages of five test seeds, the same numbers as Chapter 9 of the report." |
 
 Pausing gives you time to talk. While paused, nothing moves, but you can still close roads and dispatch.
 
-**If an evaluator asks "how much better is it?"**, click the **Recorded results** tab at the top. It shows the Chapter 9 numbers (5 seeds) as charts: controllers, routing, corridor, YOLO and counting. The live run keeps going in the background; click **Live simulation** to go back.
+### The Recorded results tab
 
-**Do not** quote the live travel time as a result. Say: "This is one live run. Our measured results are the averages on the slides."
+It is the second tab in the top bar, next to **Live simulation**. It shows the Chapter 9 numbers as charts. It reads them from the saved result files, so it computes nothing new and works even if no simulation is running. The banner at the top says so: "Means of 5 evaluation seeds (0-4), not the live run."
+
+Switching tabs does not stop a live run; it keeps going in the background. Click **Live simulation** to go back.
+
+There are four cards, top to bottom:
+
+| Card | What it shows | Use it when they ask |
+|---|---|---|
+| **Signal control: three controllers, same traffic** | Bars for fixed-time, adaptive and DQN at each traffic level (light, medium, heavy, uneven); the whiskers show the spread between seeds. The buttons above the chart switch the measure: **Travel time**, **Waiting time**, **Queue**, **Longest red**. The table below gives the change against fixed-time and how many seeds were better (e.g. "−11.0 % 5/5 seeds"). | "How much better is the DQN?", "Did it win every time?", "What is the cost?" (press **Longest red**) |
+| **Ambulance routing around a slowed road** | Ambulance travel time with a fixed route vs live routing: about −53 % (medium) and −49 % (heavy). The table: time stopped, number of stops, and the network queue during the mission. | "How much faster is the ambulance?" |
+| **Green corridor** | The same trip with the corridor off and on: −34 % (medium) and −59 % (heavy), plus the same table. Its subtitle says the 5 s setting was chosen on the same seeds, so it is an early estimate. | "Does the corridor help?", "Does it hurt normal traffic?" (the network queue row) |
+| **Vehicle detection and counting** | Precision, recall, mAP50 and mAP50-95 for pretrained vs fine-tuned YOLO11s; a per-class table (car, bus, truck, and motorcycle on COCO); the counting numbers (counted vs true, mean error per clip, WAPE). | "What is your accuracy?", "Why are trucks poor?", "How good is the counting?" |
+
+**Do not** quote the live travel time as a result. Say: "This is one live run. Our measured results are the averages on the slides", and open the **Recorded results** tab.
 
 ### If something goes wrong
 
@@ -164,7 +179,9 @@ Pausing gives you time to talk. While paused, nothing moves, but you can still c
 | Page does not load | Check the PowerShell window is still running. Restart `.\START_DEMO.ps1`. |
 | Buttons greyed out | A run is already active, or none has started. Press **Stop**, then **Start simulation**. |
 | DQN shows "unavailable" | Use **Rule-adaptive** and continue. |
-| Everything fails | Show slide 12 and the pictures in `results/fyp2/dashboard/`. Say "Here is a recorded run of the same scenario." |
+| **Recorded results** tab shows an error | The server is running old code. Stop it (Ctrl+C in PowerShell) and run `.\START_DEMO.ps1` again. |
+| The simulation will not start, but the page loads | Open the **Recorded results** tab and talk through the measured numbers. It does not need a simulation. |
+| Everything fails | Show slide 12 and the pictures in `results/fyp2/dashboard/` (`08_recorded_results.png` is the results tab). Say "Here is a recorded run of the same scenario." |
 
 ---
 
@@ -331,6 +348,7 @@ A number that fixes the random traffic so it can be repeated. Five lets us see v
 
 **Q: Is the improvement statistically significant?**
 We compare the same seeds in pairs and report 95 % confidence intervals. For the DQN the intervals stay clearly below zero and it won on 5 of 5 seeds at every demand level. Five is still a small sample.
+*Show:* **Recorded results** tab → Signal control. The table under the chart shows "5/5 seeds" for the DQN at every level. (The 95 % ranges are in the report, Chapter 9, not in the tab.)
 
 ### Signal control and DQN
 
@@ -398,6 +416,7 @@ We support one at a time. Handling conflicts between two is outside our scope.
 
 **Q: Does it hurt normal traffic?**
 Slightly. Queues rose 2.5 to 3 %, which is within normal variation between runs.
+*Show:* **Recorded results** tab → Green corridor, the row "Network queue during mission".
 
 ### Computer vision
 
@@ -406,6 +425,7 @@ It detects in one pass so it is fast, and the small version is a good balance of
 
 **Q: What is your model's accuracy?**
 For detectors we use mAP instead of accuracy. Our mAP50 is 0.799 and mAP50-95 is 0.586, with precision 0.889 and recall 0.729.
+*Show:* **Recorded results** tab → Vehicle detection and counting. It has the pretrained vs fine-tuned bars and the per-class table.
 
 **Q: Why not just report accuracy?**
 In detection there are countless "empty" areas that are correctly ignored, so accuracy is meaningless. Precision, recall and mAP are the standard.
@@ -437,7 +457,7 @@ No. They are evaluated separately. Connecting them is a planned FYP-II study.
 Python, SUMO, PyTorch, Ultralytics YOLO, FastAPI for the backend, React and TypeScript for the dashboard.
 
 **Q: Where is your database?**
-Results are currently saved as JSON and CSV files for each run. The database is designed in the report and planned for FYP-II.
+Results are currently saved as JSON and CSV files for each run. The dashboard's **Recorded results** tab reads those files directly. The database is designed in the report and planned for FYP-II.
 
 **Q: How did you test it?**
 147 automated tests, mostly running real simulations, and 13 documented test cases in Chapter 7.
@@ -466,6 +486,7 @@ If an evaluator finds one, agree calmly and say what you will do. Do not argue.
 | The DQN was trained only once. | "So we don't know how much it varies between training runs. That is planned." |
 | DQN makes some directions wait longer. | "That is the trade-off. The 90 s guard limits it, and we plan a fairness term." |
 | Seven requirements are not fully done. | "In the report, six are partial, such as export and pause, and one is planned. We have since added pause, which you saw in the demo." |
+| The **Recorded results** tab is not in the report. | "We added it after the report. It only displays the Chapter 9 numbers from our saved result files; it computes nothing new." |
 | Corridor is missing the downstream-capacity check. | "Not implemented yet. It is in the FYP-II plan." |
 | Recovery time (8.6 s and 13.8 s). | "These cover only junctions that recovered before the ambulance arrived. We need to extend that measurement." |
 | The report says the corridor reduced time by a "further" 34–59 %. | "Routing and corridor were measured in separate experiments, so the percentages should not be added together." |
@@ -639,3 +660,5 @@ Page numbers are the ones your **PDF reader** shows (type them into the page box
 **Network:** 3×3 grid, 9 signals.
 
 **Models trained:** two (YOLO11s detector, Double DQN).
+
+**Dashboard:** two tabs. **Live simulation** is the demo. **Recorded results** shows these numbers as charts (5 seeds, from the result files). Use it whenever someone asks "how much better?" or "what is your accuracy?".

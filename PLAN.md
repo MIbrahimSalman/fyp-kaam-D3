@@ -173,6 +173,7 @@ One line per session or cloud task, newest last: date, who/where, what changed, 
 | 11 Dec | Ali + Claude (laptop) | W5 part 1: live dashboard redesigned for the defense demo (readable map, KPI tiles, live charts, emergency card, event feed, pop-ups, follow/zoom, light+dark themes, demo preset) + pause/resume (FR-02) + `/api/history`; 151 tests pass | `results/fyp2/dashboard/`, `docs/workstreams/W5.md`, context §50.23, `tests/test_w5_dashboard.py` |
 | 11 Dec | Ali + Claude (laptop) | Defense deck slide 12: screenshot replaced with the new dashboard (crop of `results/fyp2/dashboard/04_rerouted.png`), caption, source line and speaker notes updated to the new demo steps; deck validates | `Manzil_FYP_Defense.pptx` |
 | 11 Dec | Ali + Claude (laptop) | W5 part 2: Recorded results tab (Chapter 9 results read from the result files via `GET /api/results`, labelled as recorded 5-seed results); 152 tests pass | `results/fyp2/dashboard/08_recorded_results.png`, `manzil/api/results.py`, context §50.23 |
+| 11 Dec | Ali + Claude (laptop) | Defense prep updated for the Recorded results tab: pre-demo checks, optional demo step 10, a card-by-card guide to the tab, two troubleshooting rows, "Show:" pointers in Q&A, a weak-spot row (tab not in the report; no 95 % CI shown in the tab), cheat-sheet line; docs only, no code or results changed | `Manzil_Defense_Prep.md` |
 
 ## FYP-2 backlog (goes into the Chapter 10 plan)
 
