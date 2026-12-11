@@ -1,30 +1,30 @@
 # Deliverable III live demo script (about 4 minutes)
 
-Shown after slide 11 ("Live dashboard") of `presentation_output/Manzil_D3_Presentation.pptx`.
+Shown at the live-demo slide of the defense deck.
 Everything on screen is a live SUMO run; nothing is mocked.
 
 ## Before the evaluation (5 minutes)
 
-1. Use the Deliverable III copy of the project (`fyp-kaam-D3`), not the development folder.
-2. Run `START_DEMO.ps1` in that folder (or `.venv\Scripts\python -m manzil.api`), wait for "Uvicorn running on http://127.0.0.1:8000".
-3. Open http://127.0.0.1:8000 in the browser, zoom so the whole map and the side panel fit.
-4. Do one quick practice run, then press **Stop** so the page is idle again.
-5. Fallback if anything fails: slide 11 and the screenshots in `results/phase5/` show the same run.
+1. Run `START_DEMO.ps1` (or `.venv\Scripts\python -m manzil.api`), wait for "Uvicorn running on http://127.0.0.1:8000".
+2. Open http://127.0.0.1:8000. The page starts in the light theme, which reads best on a projector; the moon button switches to dark. The full-screen button hides the browser bars.
+3. Do one quick practice run, then press **Stop** so the page is idle again.
+4. Fallback if anything fails: the screenshots in `results/fyp2/dashboard/` (dashboard v2) and `results/phase5/` (first dashboard) show the same scenario.
 
-## The demo
+## The demo (dashboard v2, 11 Dec 2026)
 
 | Step | Do | Say |
 |---|---|---|
-| 1 | In **Run**: controller **DQN**, demand **heavy**, seed **0**, length 3600, speed **10x**. Press **Start run**. | "This is the trained DQN controlling all nine junctions under heavy demand. Each stop line shows its live signal colour; amber and purple roads have queues." |
-| 2 | Let it run about 20 seconds. Point at a junction changing phase. | "Every change you see went through the safety filter: 10 s minimum green, 3 s yellow, 2 s all-red." |
-| 3 | In **Ambulance**: From **left0A0**, To **C2top2**, **Green corridor** ticked. Press **Dispatch ambulance**. | "The ambulance enters in the south-west and must reach the north-east exit. Its route, in blue, is computed from live travel times." |
-| 4 | Click road **B0B1** on the map (on the first route), then **Close road** in **Incident**. | "Now we block a road on its route." |
-| 5 | Point at the panel: route version **v2 (closure)**, and the corridor log showing a CANCELLED request. | "The route is recomputed at once, version 2, and priority at the junction that is no longer on the route is cancelled." |
-| 6 | Point at the ring around the next junction and its state (safe transition, then green for ambulance). | "The corridor holds only the next two junctions. It finishes yellow and all-red first; it never makes the ambulance run a red light." |
-| 7 | Wait for **ARRIVED**. Read the response time and number of stops. | "It arrived; here is its response time against the free-flow time. In our recorded run this scenario took 164 s with 3 stops and 0 seconds at red lights." |
-| 8 | Press **Stop**. | "Each run is saved with its configuration, seed and every signal event, so it can be repeated exactly." |
+| 1 | In **Run setup** press **Demo preset** (DQN, Heavy, seed 0, 10×, ambulance left0A0 → C2top2, corridor on). Press **Start simulation**. | "This is the trained DQN controlling all nine junctions under heavy demand. White cars are moving, red cars are stopped; orange and pink roads have queues." |
+| 2 | Let it run about 20 seconds. Point at the six numbers at the top and the charts at the bottom. | "These are live totals from SUMO: vehicles queued, average speed, waiting time, trips completed, and zero safety violations." |
+| 3 | Click a junction (for example **B1**). | "For any junction we can see who controls it, which direction is green, for how long, and its queue. Every change goes through the safety filter: 10 s minimum green, 3 s yellow, 2 s all-red." |
+| 4 | Set speed to **2×**. Press **Dispatch ambulance**. Press **Follow** on the map. | "The ambulance enters in the south-west and must reach the hospital exit in the north-east. Its route, the moving blue line, is computed from live travel times." |
+| 5 | Press **Space** (pause). Click a blue road one or two junctions ahead of the ambulance, then **Close road** in the bar that appears. Press **Space** again. | "Now we block a road on its route." |
+| 6 | Point at the orange pop-up and **Route: version 2 (re-routed: road closed)**. | "The route is recomputed at once, version 2." |
+| 7 | Point at the green ring and the **GREEN FOR AMBULANCE** label, and the junction list in the Emergency card. | "The corridor prepares only the next two junctions. It finishes yellow and all-red first; the ambulance never runs a red light." |
+| 8 | Set speed back to **10×**. Wait for the **arrived** card. | "It arrived. Here is its travel time against the empty-road time, its stops, and zero red lights crossed." |
+| 9 | Press **Stop**. | "Each run is saved with its configuration, seed and every signal event, so it can be repeated exactly." |
 
-The response time depends on the exact second the ambulance is dispatched, so it will not match 164 s exactly. Do not present the live value as an experimental result; the controlled results are on slides 6 to 8.
+The travel time depends on the exact second the ambulance is dispatched. Do not present the live value as an experimental result; the controlled results (5 seeds) are in Chapter 9 of the report and on the results slides.
 
 ## Likely questions
 

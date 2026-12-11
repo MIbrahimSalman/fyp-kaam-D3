@@ -76,6 +76,8 @@ export interface SignalInfo {
   owner: "NORMAL" | "CORRIDOR";
   in_transition: boolean;
   elapsed_s: number;
+  queue: number;
+  wait_s: number; // summed current standstill of the vehicles on its approaches
 }
 
 export interface CorridorEvent {
@@ -101,7 +103,11 @@ export interface Ambulance {
   route: string[];
   route_version: number;
   route_triggers: string[];
+  route_costs_s: number[];
+  driven: string[];
   stops: number;
+  time_stopped_s: number;
+  stopped_by: Record<string, number>;
   corridor: Record<string, string>;
   corridor_events: CorridorEvent[];
   metrics: Record<string, unknown> | null;
@@ -110,6 +116,8 @@ export interface Ambulance {
 export interface LiveState {
   status: "idle" | "starting" | "running" | "finished" | "stopped" | "error";
   version: number;
+  paused?: boolean;
+  speed?: number;
   run_id?: string;
   config?: { controller: string; profile: string; seed: number; duration_s: number; speed: number };
   sim_time_s?: number;
@@ -121,13 +129,16 @@ export interface LiveState {
     planned: number;
     halting: number;
     mean_speed_mps: number | null;
+    mean_wait_s: number | null;
     safety_violations: number;
     sim_rate: number | null;
   };
   signals?: Record<string, SignalInfo>;
-  vehicles?: [number, number, number][];
+  /** [x, y, angle, stopped (1) or moving (0)] */
+  vehicles?: [number, number, number, number][];
   edge_halting?: Record<string, number>;
   closed_edges?: string[];
+  closures?: { edge_id: string; time_s: number }[];
   ambulance?: Ambulance | null;
   missions_done?: number;
   error?: string;

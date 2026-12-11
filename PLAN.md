@@ -5,7 +5,7 @@ Before starting a task, set it to `in progress (Name)` and push. When finished, 
 
 ## Current stage
 
-Planning is finished (10 Nov 2026). **Phase 0 done. Phases 1–5 done; vision V.1–V.5 done (V.6 deferred).** Laptop demo check done 14 Nov (140 tests pass on the laptop, dashboard runs). Task 3.7 (corridor v2) done 14 Nov in the cloud: route-index bug fixed + 5 s emergency min-green truncation; Phase 3 corridor results and Phase 5 screenshots rerun. Report tasks 6.1–6.4 and the full template review (6.4b) done 15 Nov: report builds clean, 149 pages, dated 22 Nov 2026; edit guide in context §50.18. Next: team review of the PDF (FYP-II plan stays without owner names for now), then 6.5 demo script + presentation. Coding phases 1–5 mostly run as Claude Code cloud sessions (claude.ai/code), with Ibrahim checking from the phone app. The vision track (V) can run in parallel at any time after Phase 0 step 0.4.
+Planning is finished (10 Nov 2026). **Phase 0 done. Phases 1–5 done; vision V.1–V.5 done (V.6 deferred).** Laptop demo check done 14 Nov (140 tests pass on the laptop, dashboard runs). Task 3.7 (corridor v2) done 14 Nov in the cloud: route-index bug fixed + 5 s emergency min-green truncation; Phase 3 corridor results and Phase 5 screenshots rerun. Report tasks 6.1–6.4 and the full template review (6.4b) done 15 Nov: report builds clean, 149 pages, dated 22 Nov 2026; edit guide in context §50.18. Next: team review of the PDF (FYP-II plan stays without owner names for now), then 6.5 demo script + presentation. **11 Dec:** live dashboard redesigned for the defense demo (W5 part 1, context §50.23); `docs/demo_script.md` updated to the new screen. Coding phases 1–5 mostly run as Claude Code cloud sessions (claude.ai/code), with Ibrahim checking from the phone app. The vision track (V) can run in parallel at any time after Phase 0 step 0.4.
 
 ## Deliverable III requirements (from the university)
 
@@ -142,7 +142,7 @@ Each workstream edits only the paths it owns and keeps its notes in `docs/workst
 | W2 | Lahore video (licensed clips only), model-assisted + Claude-reviewed labels, rickshaw/van classes, Lahore count error | on hold (Ibrahim will give a video) | SOURCES.md complete, labels/weights on Kaggle with sha256, real numbers with label status |
 | W3 | Full evaluation protocol (10 seeds, held-out demand), DQN training-seed variance, fairness variant, corridor v2 on new seeds | todo | Protocol tables with CIs in `results/fyp2/protocol/` |
 | W4 | Corridor completion: downstream check, recovery compensation, sublane give-way | todo | Comparison vs corridor v2 on new seeds in `results/fyp2/corridor/` |
-| W5 | Dashboard v2 (G01–G05) + SQLite store + pause (FR-02), warnings (FR-16), export (FR-19) | todo | Screenshots of 5 screens, API tests pass |
+| W5 | Dashboard v2 (G01–G05) + SQLite store + pause (FR-02), warnings (FR-16), export (FR-19) | in progress (Ali): live demo screen redesigned + pause (FR-02) done 11 Dec; G01–G05, store, FR-16, FR-19 todo | Screenshots of 5 screens, API tests pass |
 | W6 | Video-to-SUMO study | todo (after W1 + W2 merged) | Real numbers in `results/fyp2/video_sim/` |
 
 ## Session log
@@ -170,6 +170,7 @@ One line per session or cloud task, newest last: date, who/where, what changed, 
 | 29 Nov | Ibrahim + Claude (laptop) | Report Ch 2 prose passed through the humanizer skill (`.claude/skills/humanizer`) under the refactoring rules: AI tells removed (utilize, dashes, staged or inflated phrases, not X but Y, -ing add-ons), every fact kept; figure, tables, headings and lists unchanged; Ch 2 still pp. 18-24, 149 pages, checks pass; txt re-extracted | Context §50.22 |
 | 29 Nov | Ibrahim + Claude (laptop) | Report Ch 2 second humanizer pass after an AI detector flagged it: plainer, shorter words, more varied sentences, and first person ("we") at Ibrahim's request; facts, figure, tables and headings unchanged; still pp. 18-24, 149 pages, checks pass | Context §50.22 |
 | 3 Dec | Ibrahim + Claude (laptop) | All report formatting rules (evaluator feedback docx, FAST template and class, sample conventions, team rules) collected into one reviewer checklist, `docs/REPORT_FORMATTING_RULES.md`, for auditing other reports with a Claude agent; no report changes | this file |
+| 11 Dec | Ali + Claude (laptop) | W5 part 1: live dashboard redesigned for the defense demo (readable map, KPI tiles, live charts, emergency card, event feed, pop-ups, follow/zoom, light+dark themes, demo preset) + pause/resume (FR-02) + `/api/history`; 151 tests pass | `results/fyp2/dashboard/`, `docs/workstreams/W5.md`, context §50.23, `tests/test_w5_dashboard.py` |
 
 ## FYP-2 backlog (goes into the Chapter 10 plan)
 

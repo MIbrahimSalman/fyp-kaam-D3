@@ -32,13 +32,14 @@ from pathlib import Path
 
 from manzil.control.fixed_time import SignalTiming
 from manzil.control.safety import SafetyFilter, SafetyMonitor
-from manzil.experiments.emergency import MissionConfig, MissionDriver
+from manzil.experiments.emergency import STOP_GROUPS, MissionConfig, MissionDriver
 from manzil.experiments.runner import REPO_ROOT, RunConfig, make_controller
 from manzil.scenarios.demand import build_demand
 from manzil.sim.adapter import QUIET_ARGS, SimulationAdapter
 from manzil.sim.network import NetworkModel
 
 STATE_INTERVAL_S = 0.1  # rebuild the published state at most this often (wall clock)
+SAMPLE_EVERY_S = 5.0  # network totals kept for the dashboard charts (simulated seconds)
 
 
 @dataclass(frozen=True)
@@ -78,6 +79,8 @@ class LiveSession:
         self._version = 0
         self.config: LiveConfig | None = None
         self.speed = 10.0
+        self.paused = False  # FR-02: the simulation clock stops; commands still run
+        self._run: _Run | None = None
 
     # ----- API side --------------------------------------------------------------------------
     @property
@@ -97,6 +100,7 @@ class LiveSession:
                 raise CommandError("speed must be >= 0")
             self.config = config
             self.speed = config.speed
+            self.paused = False
             self._stop.clear()
             self._commands = queue.Queue()
             self._publish({"status": "starting", "config": asdict(config)})
@@ -117,11 +121,28 @@ class LiveSession:
             raise CommandError("speed must be >= 0")
         self.speed = speed
 
+    def set_paused(self, paused: bool) -> dict:
+        """Pause or resume the simulation clock (FR-02). Needs an active run."""
+        thread = self._thread
+        if thread is None or not thread.is_alive() or self._stop.is_set():
+            raise CommandError("no run is active; start one first")
+        self.paused = bool(paused)
+        self._publish({**self._state, "paused": self.paused})
+        return self._state
+
     def dispatch(self, origin: str, destination: str, corridor: bool, timeout=60.0) -> dict:
         return self._call("dispatch", timeout, origin, destination, corridor)
 
     def close_road(self, edge_id: str, timeout=60.0) -> dict:
         return self._call("close", timeout, edge_id)
+
+    def history(self) -> dict:
+        """Network totals sampled every 5 simulated seconds in the current (or last) run, so a
+        dashboard opened or reloaded mid-run can draw its charts from the start."""
+        run = self._run
+        if run is None:
+            return {"run_id": None, "samples": []}
+        return {"run_id": run.run_id, "samples": list(run.samples)}
 
     def wait_for(self, predicate, timeout: float = 120.0, poll: float = 0.05) -> dict:
         """Block until ``predicate(state)`` is true (used by tests and scripts)."""
@@ -145,13 +166,15 @@ class LiveSession:
 
     def _publish(self, state: dict) -> None:
         self._version += 1
-        self._state = {**state, "version": self._version}
+        self._state = {**state, "paused": self.paused, "speed": self.speed,
+                       "version": self._version}  # fmt: skip
 
     # ----- worker thread ---------------------------------------------------------------------
     def _worker(self, config: LiveConfig) -> None:
         run = None
         try:
             run = _Run(config, self.runs_dir)
+            self._run = run
             self._publish(run.state("running"))
             last_pub = 0.0
             wall0, sim0 = time.perf_counter(), run.now
@@ -160,6 +183,10 @@ class LiveSession:
                 self._run_commands(run)
                 if run.finished:
                     break
+                if self.paused:  # hold the clock; keep answering commands
+                    self._stop.wait(0.05)
+                    speed = -1.0  # restart pacing on resume
+                    continue
                 run.step()
                 if self.speed != speed:  # restart pacing from here when the speed changes
                     speed, wall0, sim0 = self.speed, time.perf_counter(), run.now
@@ -245,6 +272,9 @@ class _Run:
             self.sim.stop()
             raise
         self.closed_reason = ""
+        self.samples: list[dict] = []
+        self._next_sample_s = 0.0
+        self._sample()
 
     @property
     def now(self) -> float:
@@ -276,6 +306,24 @@ class _Run:
         for tls, s in states.items():
             self.sim.set_signal_state(tls, s)
         self.monitor.observe(now, states, self.safety.owners())
+        if now >= self._next_sample_s:
+            self._sample()
+
+    def _sample(self) -> None:
+        snap = self.snap
+        halting = sum(e.halting for e in snap.edges.values())
+        waiting = sum(ln.waiting_time_s for ln in snap.lanes.values())
+        amb_ids = {d.vehicle_id for d in self.missions}
+        speeds = [v[3] for k, v in self.sim.vehicle_positions.items() if k not in amb_ids]
+        self.samples.append({
+            "t": self.now,
+            "queued": halting,
+            "speed_kmh": round(sum(speeds) / len(speeds) * 3.6, 1) if speeds else None,
+            "wait_s": round(waiting / halting, 1) if halting else None,
+            "running": snap.running,
+            "arrived": snap.arrived_total,
+        })  # fmt: skip
+        self._next_sample_s = self.now - self.now % SAMPLE_EVERY_S + SAMPLE_EVERY_S
 
     # ----- commands --------------------------------------------------------------------------
     def dispatch(self, origin: str, destination: str, corridor: bool) -> dict:
@@ -316,15 +364,21 @@ class _Run:
         signals = {}
         for tls in self.network.tls_ids:
             s = self.safety.signal_state(tls, self.now)
+            apps = snap.approaches.get(tls, ())
             signals[tls] = {
                 "state": snap.signal_states.get(tls, s.state),
                 "phase": s.phase_id,
                 "owner": s.owner.value,
                 "in_transition": s.in_transition,
                 "elapsed_s": round(s.phase_elapsed_s, 1),
+                # Queue (halting vehicles) on the junction's approaches, and the summed waiting
+                # time of the vehicles on them (SUMO: each vehicle's current standstill).
+                "queue": sum(a.queue for a in apps),
+                "wait_s": round(sum(a.wait_s for a in apps), 1),
             }
         moving = [v for k, v in pos.items() if k not in amb_ids]
         halting = sum(e.halting for e in snap.edges.values())
+        waiting = sum(ln.waiting_time_s for ln in snap.lanes.values())
         elapsed = time.perf_counter() - self.wall0
         return {
             "status": status,
@@ -341,13 +395,19 @@ class _Run:
                 "mean_speed_mps": round(sum(v[3] for v in moving) / len(moving), 2)
                 if moving
                 else None,
+                # How long the stopped vehicles have been standing, on average (s).
+                "mean_wait_s": round(waiting / halting, 1) if halting else None,
                 "safety_violations": len(self.monitor.violations),
                 "sim_rate": round(self.now / elapsed, 1) if elapsed > 0 else None,
             },  # fmt: skip
             "signals": signals,
-            "vehicles": [[round(x, 1), round(y, 1), round(a)] for x, y, a, _ in moving],
+            # [x, y, angle, stopped]: stopped = 1 below SUMO's halting speed (0.1 m/s).
+            "vehicles": [
+                [round(x, 1), round(y, 1), round(a), int(v < 0.1)] for x, y, a, v in moving
+            ],  # fmt: skip
             "edge_halting": {e: s.halting for e, s in snap.edges.items() if s.halting},
             "closed_edges": sorted(self.sim.closed_edges),
+            "closures": [{"edge_id": c["edge_id"], "time_s": c["time_s"]} for c in self.closures],
             "ambulance": self._ambulance_state(pos),
             "missions_done": sum(1 for m in self.mission_metrics if m is not None),
         }
@@ -374,9 +434,16 @@ class _Run:
             "route": list(plan.edge_ids) if plan else [],
             "route_version": m.version,
             "route_triggers": [x.trigger for x in m.plans],
+            "route_costs_s": [round(x.cost_s, 1) for x in m.plans],
+            "driven": list(d.driven),
             "stops": d.stops,
+            "time_stopped_s": d.waiting_s,
+            "stopped_by": {
+                g: sum(v for k, v in d.stop_reasons.items() if STOP_GROUPS[k] == g)
+                for g in sorted(set(STOP_GROUPS.values()))
+            },  # fmt: skip
             "corridor": d.corridor.status() if d.corridor else {},
-            "corridor_events": _jsonable(d.corridor.events[-8:]) if d.corridor else [],
+            "corridor_events": _jsonable(d.corridor.events[-30:]) if d.corridor else [],
             "metrics": _jsonable(metrics) if metrics else None,
         }
 

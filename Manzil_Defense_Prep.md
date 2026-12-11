@@ -132,7 +132,7 @@ Follow [section 3](#3-running-the-demo).
 2. Run `.\START_DEMO.ps1`
    (if blocked: `powershell -ExecutionPolicy Bypass -File .\START_DEMO.ps1`)
 3. Wait for "Uvicorn running on http://127.0.0.1:8000".
-4. Open http://127.0.0.1:8000 and zoom so the map and side panel both fit.
+4. Open http://127.0.0.1:8000. It opens in the light theme, which is easiest to see on a projector. Press the full-screen button (top right).
 5. Practise once, then press **Stop**. Leave the PowerShell window open.
 
 **Practise this at least three times before the day.**
@@ -141,17 +141,17 @@ Follow [section 3](#3-running-the-demo).
 
 | Step | Do this | Say this |
 |---|---|---|
-| 1 | Controller **DQN**, demand **heavy**, seed **0**, speed **10×**. Press **Start run**. | "This is our trained DQN controlling all nine junctions in heavy traffic. This is a live simulation, nothing is pre-recorded." |
-| 2 | Wait about 20 seconds. Point at the map. | "The small bars are the signals. Orange and purple roads have queues." |
-| 3 | **Lower the speed slider to 2×** so you have time for the next two steps. | "I'll slow it down." |
-| 4 | From **left0A0**, To **C2top2**, **Green corridor** ticked. Press **Dispatch ambulance**. | "An ambulance enters bottom-left and must reach top-right. The blue line is its route." |
-| 5 | Straight away, click road **B0B1** (middle column, lower half), then **Close road**. | "Now we block a road on its route." |
-| 6 | Point at the new blue route and **Route version v2**. | "It found a new route at once." |
-| 7 | Point at the green ring. | "This junction has turned green just for the ambulance. The next one is already requested." |
-| 8 | Raise speed to **10×**. Wait for **ARRIVED**. | "It arrived. Here is its travel time compared with an empty road." |
+| 1 | Press **Demo preset**, then **Start simulation**. | "This is our trained DQN controlling all nine junctions in heavy traffic. It is a live simulation, nothing is pre-recorded." |
+| 2 | Wait about 20 seconds. Point at the map, then the numbers at the top, then the charts at the bottom. | "White cars are moving, red cars are stopped. Up here are live totals: queue, speed, waiting, trips completed and zero safety violations." |
+| 3 | Click junction **B1** on the map. | "For any junction we can see which direction is green, for how long, and its queue. Every change goes through the safety filter." |
+| 4 | Click **2×**. Press **Dispatch ambulance**, then **Follow** on the map. | "An ambulance enters bottom-left and must reach the hospital top-right. The moving blue line is its route." |
+| 5 | Press **Space** to pause. Click a **blue road one or two junctions ahead** of the ambulance. Press **Close road** in the bar that appears. Press **Space** to resume. | "Now we block a road on its route." |
+| 6 | Point at the orange pop-up and **Route: version 2**. | "It found a new route at once." |
+| 7 | Point at the green **GREEN FOR AMBULANCE** label and the junction list on the right. | "This junction turned green just for the ambulance. The next one is already requested." |
+| 8 | Click **10×**. Wait for the green **arrived** card. | "It arrived. Here is its travel time compared with an empty road, and zero red lights crossed." |
 | 9 | Press **Stop**. | "Every run is saved, so it can be repeated exactly." |
 
-**If B0B1 is not on the blue route** (the route depends on traffic at that moment), close any blue road one or two junctions ahead of the ambulance.
+Pausing gives you time to talk. While paused, nothing moves, but you can still close roads and dispatch.
 
 **Do not** quote the live travel time as a result. Say: "This is one live run. Our measured results are the averages on the slides."
 
@@ -160,9 +160,9 @@ Follow [section 3](#3-running-the-demo).
 | Problem | Fix |
 |---|---|
 | Page does not load | Check the PowerShell window is still running. Restart `.\START_DEMO.ps1`. |
-| Buttons greyed out | A run is already active, or none has started. Press **Stop**, then **Start run**. |
+| Buttons greyed out | A run is already active, or none has started. Press **Stop**, then **Start simulation**. |
 | DQN shows "unavailable" | Use **Rule-adaptive** and continue. |
-| Everything fails | Show slide 12 and the pictures in `results/phase5/`. Say "Here is a recorded run of the same scenario." |
+| Everything fails | Show slide 12 and the pictures in `results/fyp2/dashboard/`. Say "Here is a recorded run of the same scenario." |
 
 ---
 
@@ -463,7 +463,7 @@ If an evaluator finds one, agree calmly and say what you will do. Do not argue.
 | One synthetic map and one ambulance route. | "These results hold for this test network only. Lahore is next." |
 | The DQN was trained only once. | "So we don't know how much it varies between training runs. That is planned." |
 | DQN makes some directions wait longer. | "That is the trade-off. The 90 s guard limits it, and we plan a fairness term." |
-| Seven requirements are not fully done. | "Six are partial, such as export and the pause button, and one is planned." |
+| Seven requirements are not fully done. | "In the report, six are partial, such as export and pause, and one is planned. We have since added pause, which you saw in the demo." |
 | Corridor is missing the downstream-capacity check. | "Not implemented yet. It is in the FYP-II plan." |
 | Recovery time (8.6 s and 13.8 s). | "These cover only junctions that recovered before the ambulance arrived. We need to extend that measurement." |
 | The report says the corridor reduced time by a "further" 34–59 %. | "Routing and corridor were measured in separate experiments, so the percentages should not be added together." |

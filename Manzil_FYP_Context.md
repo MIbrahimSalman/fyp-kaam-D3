@@ -1951,3 +1951,13 @@ Ibrahim asked for FYP-II work to run in parallel with several Claude agents, wit
 
   - **Caveat.** These detectors are unreliable, so no score is guaranteed.
   - **Unchanged:** every fact, Figure 2.1, Tables 2.1 and 2.2, the headings and the list structure. Chapter 2 is still pages 18–24 and the report is still 149 pages.
+
+## 50.23 Live dashboard redesigned for the defense demo (11 Dec 2026)
+
+- **Why.** The team found the FYP-I dashboard too plain to show evaluators: thin roads, tiny cars and signals, a small ambulance, corridor states as codes, and no graphs. The defense includes a live demo, so the live screen was redesigned first (W5 part 1). Ali asked for it; it is still a prototype, not the final product.
+- **What changed.** Light "projector" theme (dark theme kept); cars white when moving and red when stopped; larger signals and ambulance; animated route; corridor labels on the map; zoom, pan and Follow ambulance; six KPI tiles; four live charts with dispatch/closure/arrival markers; Emergency card with timer, route steps and arrival summary; junction details on click; plain-English event feed and pop-ups; Demo preset; speed buttons; full screen. Details in `docs/workstreams/W5.md`.
+- **Requirement change.** **FR-02 (pause/resume) is now implemented** (`POST /api/run/pause`, Space bar). Table 7.20 of the D3 report still lists it as partial; update it in the final report.
+- **Metric definitions (new, shown live only):** "Avg wait of stopped cars" = summed SUMO lane waiting time ÷ halting vehicles, i.e. how long the currently stopped vehicles have been standing; it is *not* the per-trip waiting time of Chapter 9. Junction "Avg wait of queued cars" = summed approach waiting time ÷ approach queue. The API samples network totals every 5 simulated seconds for the charts (`GET /api/history`).
+- **Evidence.** `results/fyp2/dashboard/` (7 screenshots: DQN, heavy, seed 0, ambulance `left0A0` → `C2top2`, closure of `B0C0`; arrived in 124 s against 78 s empty-road time, 1 stop, 0 red lights; the same clicks gave the same 124 s twice). `tests/test_w5_dashboard.py` (4 tests); full suite 151 passed; ruff clean.
+- **Still to do in W5:** the G01–G05 screens, SQLite store, FR-16 warnings, FR-19 export, and a results tab with the recorded Chapter 9 numbers.
+

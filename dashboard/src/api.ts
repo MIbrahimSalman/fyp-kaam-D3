@@ -18,10 +18,12 @@ export const api = {
   options: () => request<Options>("/api/options"),
   network: () => request<Network>("/api/network"),
   state: () => request<LiveState>("/api/state"),
+  history: () => request<{ run_id: string | null; samples: { t: number; queued: number; speed_kmh: number | null; wait_s: number | null; running: number; arrived: number }[] }>("/api/history"),
   start: (cfg: { controller: string; profile: string; seed: number; duration_s: number; speed: number }) =>
     request<LiveState>("/api/run/start", cfg),
   stop: () => request<LiveState>("/api/run/stop", {}),
   speed: (speed: number) => request<{ speed: number }>("/api/run/speed", { speed }),
+  pause: (paused: boolean) => request<{ paused: boolean }>("/api/run/pause", { paused }),
   dispatch: (origin: string, destination: string, corridor: boolean) =>
     request<{ vehicle_id: string; dispatch_s: number }>("/api/ambulance", { origin, destination, corridor }),
   closeRoad: (edge_id: string) =>

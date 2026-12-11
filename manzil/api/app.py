@@ -6,9 +6,11 @@ Endpoints (all JSON)::
     GET  /api/options                controllers (and whether each can run), profiles, defaults
     GET  /api/network                road geometry, junctions and signal links from the .net.xml
     GET  /api/state                  latest live state (signals, vehicles, ambulance, corridor)
+    GET  /api/history                network totals every 5 simulated seconds (dashboard charts)
     POST /api/run/start              {controller, profile, seed, duration_s, speed}
     POST /api/run/stop
     POST /api/run/speed              {speed}
+    POST /api/run/pause              {paused}  (FR-02: hold / resume the simulation clock)
     POST /api/ambulance              {origin, destination, corridor}
     POST /api/roads/close            {edge_id}
     WS   /ws/state                   pushes the state about 10 times a second
@@ -59,6 +61,10 @@ class StartRequest(BaseModel):
 
 class SpeedRequest(BaseModel):
     speed: float = Field(..., ge=0, le=1000)
+
+
+class PauseRequest(BaseModel):
+    paused: bool
 
 
 class DispatchRequest(BaseModel):
@@ -195,6 +201,10 @@ def create_app(runs_dir: Path | None = None, serve_dashboard: bool = True) -> Fa
     def state():
         return session.state
 
+    @app.get("/api/history")
+    def history():
+        return session.history()
+
     @app.post("/api/run/start")
     def start(req: StartRequest):
         avail = {c["id"]: c for c in controller_options()}[req.controller]
@@ -211,6 +221,11 @@ def create_app(runs_dir: Path | None = None, serve_dashboard: bool = True) -> Fa
     def speed(req: SpeedRequest):
         _guard(session.set_speed, req.speed)
         return {"speed": session.speed}
+
+    @app.post("/api/run/pause")
+    def pause(req: PauseRequest):
+        _guard(session.set_paused, req.paused)
+        return {"paused": session.paused}
 
     @app.post("/api/ambulance")
     def dispatch(req: DispatchRequest):
