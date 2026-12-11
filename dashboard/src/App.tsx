@@ -7,6 +7,7 @@ import {
   IconPin, IconPlay, IconQueue, IconShield, IconSpark, IconStop, IconSun,
 } from "./Icons";
 import { CORRIDOR_LABEL, MapView } from "./MapView";
+import { ResultsView } from "./Results";
 import type { Ambulance, LiveState, Network, Options } from "./types";
 
 const fmtTime = (s?: number | null) => {
@@ -45,6 +46,9 @@ export function App() {
   const [selectedRoad, setSelectedRoad] = useState<string | null>(null);
   const [selectedTls, setSelectedTls] = useState<string | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const [tab, setTab] = useState<"live" | "results">(
+    () => (new URLSearchParams(location.search).get("tab") === "results" ? "results" : "live"),
+  );
   const [theme, setTheme] = useState<Theme>(() => {
     const q = new URLSearchParams(location.search).get("theme"); // e.g. /?theme=dark
     if (q === "light" || q === "dark") return q;
@@ -175,7 +179,7 @@ export function App() {
   const statusLabel = state.paused && live ? "PAUSED" : STATUS_TEXT[state.status] ?? state.status;
 
   return (
-    <div className="app">
+    <div className={`app tab-${tab}`}>
       {/* ---------- top bar ---------- */}
       <header className="topbar">
         <div className="brand">
@@ -184,6 +188,10 @@ export function App() {
             <h1>Manzil</h1>
             <p>Intelligent Traffic &amp; Emergency Routing · live SUMO simulation</p>
           </div>
+        </div>
+        <div className="tabs" role="tablist">
+          <button role="tab" className={tab === "live" ? "on" : ""} onClick={() => setTab("live")}>Live simulation</button>
+          <button role="tab" className={tab === "results" ? "on" : ""} onClick={() => setTab("results")}>Recorded results</button>
         </div>
         <div className="run-info">
           <span className={`status-pill ${state.paused && live ? "paused" : state.status}`} data-testid="status">
@@ -210,8 +218,10 @@ export function App() {
         </div>
       </header>
 
+      {tab === "results" && <ResultsView />}
+
       {/* ---------- headline numbers ---------- */}
-      <section className="kpis">
+      <section className="kpis" hidden={tab !== "live"}>
         <Kpi icon={<IconCar />} label="Vehicles on the road" value={st?.running} />
         <Kpi icon={<IconQueue />} label="Queued (stopped)" value={st?.halting} tone="warn" />
         <Kpi icon={<IconGauge />} label="Average speed" value={st?.mean_speed_mps != null ? (st.mean_speed_mps * 3.6).toFixed(0) : undefined} unit="km/h" />
@@ -222,7 +232,7 @@ export function App() {
           sub={st ? "checked every second" : undefined} />
       </section>
 
-      <main className="main">
+      <main className="main" hidden={tab !== "live"}>
         {/* ---------- map ---------- */}
         <section className="map-area">
           {net ? (
@@ -367,7 +377,7 @@ export function App() {
       </main>
 
       {/* ---------- live charts ---------- */}
-      <section className="charts">
+      <section className="charts" hidden={tab !== "live"}>
         <LineChart title="Vehicles queued" unit="veh" color="var(--c-queue)" markers={markers}
           points={samples.map((s) => ({ t: s.t, v: s.queued }))} />
         <LineChart title="Average speed" unit="km/h" color="var(--c-speed)" markers={markers}

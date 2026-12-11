@@ -142,7 +142,7 @@ Each workstream edits only the paths it owns and keeps its notes in `docs/workst
 | W2 | Lahore video (licensed clips only), model-assisted + Claude-reviewed labels, rickshaw/van classes, Lahore count error | on hold (Ibrahim will give a video) | SOURCES.md complete, labels/weights on Kaggle with sha256, real numbers with label status |
 | W3 | Full evaluation protocol (10 seeds, held-out demand), DQN training-seed variance, fairness variant, corridor v2 on new seeds | todo | Protocol tables with CIs in `results/fyp2/protocol/` |
 | W4 | Corridor completion: downstream check, recovery compensation, sublane give-way | todo | Comparison vs corridor v2 on new seeds in `results/fyp2/corridor/` |
-| W5 | Dashboard v2 (G01–G05) + SQLite store + pause (FR-02), warnings (FR-16), export (FR-19) | in progress (Ali): live demo screen redesigned + pause (FR-02) done 11 Dec (a recorded-results tab was added and removed the same day); G01–G05, store, FR-16, FR-19 todo | Screenshots of 5 screens, API tests pass |
+| W5 | Dashboard v2 (G01–G05) + SQLite store + pause (FR-02), warnings (FR-16), export (FR-19) | in progress (Ali): live demo screen redesigned + pause (FR-02) + recorded-results tab done 11 Dec; G01–G05, store, FR-16, FR-19 todo | Screenshots of 5 screens, API tests pass |
 | W6 | Video-to-SUMO study | todo (after W1 + W2 merged) | Real numbers in `results/fyp2/video_sim/` |
 
 ## Session log
@@ -174,7 +174,7 @@ One line per session or cloud task, newest last: date, who/where, what changed, 
 | 11 Dec | Ali + Claude (laptop) | Defense deck slide 12: screenshot replaced with the new dashboard (crop of `results/fyp2/dashboard/04_rerouted.png`), caption, source line and speaker notes updated to the new demo steps; deck validates | `Manzil_FYP_Defense.pptx` |
 | 11 Dec | Ali + Claude (laptop) | W5 part 2: Recorded results tab (Chapter 9 results read from the result files via `GET /api/results`, labelled as recorded 5-seed results); 152 tests pass | `results/fyp2/dashboard/08_recorded_results.png`, `manzil/api/results.py`, context §50.23 |
 | 11 Dec | Ali + Claude (laptop) | Defense prep updated for the Recorded results tab: pre-demo checks, optional demo step 10, a card-by-card guide to the tab, two troubleshooting rows, "Show:" pointers in Q&A, a weak-spot row (tab not in the report; no 95 % CI shown in the tab), cheat-sheet line; docs only, no code or results changed | `Manzil_Defense_Prep.md` |
-| 11 Dec | Ali + Claude (laptop) | Recorded results tab removed from the dashboard at Ali's request (back to one live screen; `GET /api/results` and its test kept, unused); defense prep, demo script, W5 notes and results README updated to match; 152 tests pass | `docs/workstreams/W5.md`, context §50.23 |
+| 11 Dec | Ali + Claude (laptop) | Recorded results tab briefly removed (ca93f07), then restored at Ali's request by reverting that commit; dashboard, screenshot, defense prep and notes are back as in 9b0cc04; 152 tests pass | `docs/workstreams/W5.md`, context §50.23 |
 
 ## FYP-2 backlog (goes into the Chapter 10 plan)
 
