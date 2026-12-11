@@ -24,6 +24,8 @@ Everything on screen is a live SUMO run; nothing is mocked.
 | 8 | Set speed back to **10×**. Wait for the **arrived** card. | "It arrived. Here is its travel time against the empty-road time, its stops, and zero red lights crossed." |
 | 9 | Press **Stop**. | "Each run is saved with its configuration, seed and every signal event, so it can be repeated exactly." |
 
+If asked "how much better is it overall?", click the **Recorded results** tab at the top: it shows the Chapter 9 results (5 seeds) read from the result files.
+
 The travel time depends on the exact second the ambulance is dispatched. Do not present the live value as an experimental result; the controlled results (5 seeds) are in Chapter 9 of the report and on the results slides.
 
 ## Likely questions

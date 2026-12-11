@@ -6,6 +6,7 @@ Endpoints (all JSON)::
     GET  /api/options                controllers (and whether each can run), profiles, defaults
     GET  /api/network                road geometry, junctions and signal links from the .net.xml
     GET  /api/state                  latest live state (signals, vehicles, ambulance, corridor)
+    GET  /api/results                recorded Chapter 9 results, read from the results/ files
     GET  /api/history                network totals every 5 simulated seconds (dashboard charts)
     POST /api/run/start              {controller, profile, seed, duration_s, speed}
     POST /api/run/stop
@@ -37,6 +38,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from manzil.api.live import CommandError, LiveConfig, LiveSession
+from manzil.api.results import recorded_results
 from manzil.control.fixed_time import SignalTiming
 from manzil.experiments.emergency import MissionConfig
 from manzil.experiments.runner import REPO_ROOT
@@ -200,6 +202,10 @@ def create_app(runs_dir: Path | None = None, serve_dashboard: bool = True) -> Fa
     @app.get("/api/state")
     def state():
         return session.state
+
+    @app.get("/api/results")
+    def results():
+        return recorded_results()
 
     @app.get("/api/history")
     def history():

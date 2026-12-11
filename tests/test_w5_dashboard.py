@@ -4,6 +4,7 @@ All values come from a real SUMO run."""
 
 from __future__ import annotations
 
+import json
 import time
 
 import pytest
@@ -92,3 +93,25 @@ def test_history_samples_every_five_simulated_seconds(client):
     assert all(b - a == 5 for a, b in zip(ts, ts[1:], strict=False))
     assert set(h["samples"][-1]) == {"t", "queued", "speed_kmh", "wait_s", "running", "arrived"}
     client.post("/api/run/stop")
+
+
+def test_recorded_results_come_from_the_result_files(client):
+    from manzil.experiments.runner import REPO_ROOT
+
+    r = client.get("/api/results").json()
+    signal = json.loads((REPO_ROOT / "results/phase4/comparison/summary.json").read_text())
+    for p in signal["profiles"]:
+        for c in signal["controllers"]:
+            want = signal["summary"][p][c]["travel_time_mean_s"]["mean"]
+            got = r["signal"]["values"][p][c]["travel_time_mean_s"]["mean"]
+            assert got == pytest.approx(want, abs=1e-3)
+    # Headline numbers of the D3 report, Chapter 9.
+    assert r["signal"]["paired"]["light"]["dqn"]["travel_time_mean_s"]["pct_change"] == -11.0
+    assert r["signal"]["paired"]["light"]["dqn"]["travel_time_mean_s"]["seeds_better"] == 5
+    assert r["routing"]["values"]["medium"]["dynamic"]["amb_travel_time_s"]["mean"] == 145.4
+    assert r["corridor"]["values"]["heavy"]["corridor_on"]["amb_travel_time_s"]["mean"] == 127.8
+    assert r["vision"]["test"]["finetuned"]["mAP50"] == pytest.approx(0.799, abs=1e-3)
+    assert r["counting"][0] == {"group": "all vehicles", "clips": 40, "true": 870,
+                                "predicted": 972, "mae": 2.6, "wape": "12.0 %",
+                                "exact_clips": 11}  # fmt: skip
+    assert "not the live run" in r["note"]

@@ -153,6 +153,8 @@ Follow [section 3](#3-running-the-demo).
 
 Pausing gives you time to talk. While paused, nothing moves, but you can still close roads and dispatch.
 
+**If an evaluator asks "how much better is it?"**, click the **Recorded results** tab at the top. It shows the Chapter 9 numbers (5 seeds) as charts: controllers, routing, corridor, YOLO and counting. The live run keeps going in the background; click **Live simulation** to go back.
+
 **Do not** quote the live travel time as a result. Say: "This is one live run. Our measured results are the averages on the slides."
 
 ### If something goes wrong

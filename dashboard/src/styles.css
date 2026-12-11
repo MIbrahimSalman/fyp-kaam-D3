@@ -46,6 +46,13 @@
   --c-wait: #8a3ad6;
   --c-arrived: #15924a;
 
+  --r-fixed: #8c96a3;
+  --r-adaptive: #e08a1e;
+  --r-dqn: #15924a;
+  --r-route: #1d64d8;
+  --r-pre: #9aa5b1;
+  --r-fine: #1d64d8;
+
   color-scheme: light;
 }
 
@@ -83,6 +90,13 @@
   --c-speed: #4c9bff;
   --c-wait: #b57bff;
   --c-arrived: #3ddc84;
+
+  --r-fixed: #6b7686;
+  --r-adaptive: #ffa940;
+  --r-dqn: #3ddc84;
+  --r-route: #4c9bff;
+  --r-pre: #6b7686;
+  --r-fine: #4c9bff;
 
   color-scheme: dark;
 }
@@ -463,4 +477,57 @@ button.big { width: 100%; padding: 12px; font-size: 16px; }
   .app { grid-template-rows: auto auto minmax(0, 1fr) 120px; gap: 8px; padding: 8px; }
   .kpi { padding: 7px 12px; }
   .kpi-sub { display: none; }
+}
+
+/* ---------- tabs ---------- */
+[hidden] { display: none !important; }
+.app.tab-results { grid-template-rows: auto minmax(0, 1fr); }
+.tabs { display: flex; gap: 4px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 4px; }
+.tabs button { border: none; background: transparent; padding: 8px 14px; font-size: 14px; border-radius: 9px; }
+.tabs button.on { background: var(--accent); color: #fff; }
+
+/* ---------- recorded results ---------- */
+.results { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 2px; }
+.r-banner {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+  padding: 10px 16px; border-radius: 14px; background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+}
+.r-banner b { color: var(--warn); text-transform: uppercase; letter-spacing: 0.8px; }
+.r-banner .muted { font-size: 12.5px; }
+.r-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.r-card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+  box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.r-card.wide { grid-column: 1 / -1; }
+.r-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.r-head h2 { font-size: 19px; }
+.r-head p { font-size: 13.5px; margin-top: 3px; }
+.seg.small button { padding: 6px 12px; font-size: 13px; flex: none; }
+.r-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13.5px; font-weight: 650; }
+.r-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.r-legend i { width: 14px; height: 14px; border-radius: 4px; }
+.bars svg { display: block; }
+.bars .grid { stroke: var(--border); }
+.bars .tick { fill: var(--muted); font-size: 11.5px; }
+.bars .bar-value { fill: var(--text); font-size: 12px; font-weight: 750; }
+.bars .group-label { fill: var(--text); font-size: 13.5px; font-weight: 700; }
+.bars .whisker line { stroke: var(--text); stroke-width: 1.2; opacity: 0.55; }
+.r-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.r-table th { text-align: left; color: var(--muted); font-size: 12.5px; font-weight: 700; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.r-table td { padding: 7px 8px; border-bottom: 1px solid var(--panel-2); font-variant-numeric: tabular-nums; }
+.r-table td small { color: var(--muted); font-weight: 600; }
+.r-table.compact td, .r-table.compact th { padding: 5px 7px; font-size: 13px; }
+.r-table td.good b { color: var(--ok); }
+.r-table td.bad b { color: var(--danger); }
+.r-big { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.r-big > div { display: grid; gap: 1px; background: var(--panel-2); border-radius: 12px; padding: 10px 12px; }
+.r-big small { color: var(--muted); font-weight: 650; font-size: 12px; }
+.r-big b { font-size: 28px; font-variant-numeric: tabular-nums; }
+.r-big.small b { font-size: 22px; }
+.r-big span { font-size: 12px; }
+.r-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.r-sub { font-size: 14px; margin: 12px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; }
+@media (max-width: 1200px) {
+  .r-grid, .r-split { grid-template-columns: 1fr; }
 }
